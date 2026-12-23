@@ -1,0 +1,70 @@
+/* 階段 13：今日冒險航線與個人能力航海圖（沿用 tokens.css 的色票與 .ds-btn 按鈕；沒有外部字型、沒有表情符號圖示） */
+.ad-ov { position: fixed; inset: 0; z-index: 1210; background: rgba(8, 40, 70, .55); display: flex; align-items: stretch; justify-content: center; }
+.ad-ov[hidden] { display: none; }
+.ad-panel { background: var(--bg-paper, #fffaf0); color: var(--ink, #17324D); width: min(940px, 100%); max-height: 100%; display: flex; flex-direction: column; border-radius: 0; box-shadow: var(--shadow-pop); outline: none; }
+@media (min-width: 900px) { .ad-ov { padding: 18px; } .ad-panel { border-radius: 20px; } }
+.ad-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-bottom: 2px solid rgba(23, 50, 77, .12); background: linear-gradient(90deg, var(--ocean-pale), #fff); border-radius: inherit; }
+.ad-bar h2 { margin: 0; font: 800 22px/1.2 var(--font-sans); }
+.ad-x { min-height: 44px; min-width: 44px; }
+.ad-body { overflow: auto; padding: 12px 14px 20px; flex: 1 1 auto; -webkit-overflow-scrolling: touch; overflow-x: hidden; }
+.ad-hero { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: var(--radius-card); background: linear-gradient(135deg, #fff3d6, #d9f7f5); box-shadow: var(--shadow-soft); margin-bottom: 12px; }
+.ad-hero__ic { flex: 0 0 auto; display: inline-flex; }
+.ad-hero__t { margin: 0 0 2px; font: 800 22px/1.3 var(--font-sans); }
+.ad-hero__s { margin: 0; font: 700 16px/1.5 var(--font-sans); color: var(--ink-soft); }
+.ad-tag { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--sun-gold); color: var(--ink); font: 800 14px/1.5 var(--font-sans); vertical-align: middle; }
+.ad-note { margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--state-info-bg); font: 700 15px/1.55 var(--font-sans); color: var(--ink); }
+.ad-note--soft { background: #f4f1e4; color: var(--ink-soft); }
+.ad-steps { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.ad-step { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 14px; background: #fff; border: 2px solid var(--line-soft); }
+.ad-step__n { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--ocean-deep); color: #fff; font: 800 16px/30px var(--font-num); text-align: center; }
+.ad-step__t { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font: 700 16px/1.5 var(--font-sans); }
+.ad-step__why { flex-basis: 100%; color: var(--ink); }
+.ad-chip { display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill); font: 800 14px/1.6 var(--font-sans); background: var(--ocean-pale); color: var(--ocean-deep); }
+.ad-chip--warmup { background: #e3f7ec; color: var(--mint-strong); } .ad-chip--focus, .ad-chip--prereq { background: #ffe9e1; color: #a73c1c; } .ad-chip--similar { background: #ece7fd; color: var(--story-violet-strong); } .ad-chip--challenge { background: var(--state-warn-bg); color: var(--gold-strong); } .ad-chip--explore { background: var(--ocean-pale); color: var(--ocean-deep); }
+.ad-isl { display: inline-block; padding: 1px 9px; border-radius: 10px; font: 800 14px/1.6 var(--font-sans); color: var(--ink); border: 2px solid currentColor; }
+.ad-isl--add { color: #167a4c; } .ad-isl--sub { color: #b8441f; } .ad-isl--mul { color: #3f7a1a; } .ad-isl--div { color: #b02c58; } .ad-isl--wp { color: var(--story-violet-strong); } .ad-isl--mix { color: var(--ocean-deep); }
+.ad-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 12px; }
+.ad-go { min-width: 160px; }
+.ad-due { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 14px; background: #fff3d6; margin-bottom: 10px; font: 700 16px/1.5 var(--font-sans); }
+.ad-rtop { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.ad-prog { margin-left: auto; font: 800 15px/1.5 var(--font-num); color: var(--ink-soft); }
+.ad-bar2 { height: 8px; border-radius: 6px; background: var(--line-soft); overflow: hidden; margin-bottom: 8px; } .ad-bar2 i { display: block; height: 100%; background: var(--mint); transition: width .3s; }
+.ad-why { display: flex; gap: 8px; align-items: center; margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--state-warn-bg); font: 700 16px/1.5 var(--font-sans); }
+.ad-q { margin: 6px 0 12px; font: 800 clamp(28px, 6vw, 44px)/1.4 var(--font-num); text-align: center; word-break: break-word; }
+.ad-ops { display: flex; gap: 8px; justify-content: center; margin-bottom: 6px; flex-wrap: wrap; }
+.ad-op { min-height: 52px; min-width: 76px; } .ad-op.is-sel { outline: 4px solid var(--ocean-deep); background: var(--ocean-pale); }
+.ad-ans { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 8px 0; }
+.ad-lbl { font: 800 16px/1.4 var(--font-sans); color: var(--ink-soft); }
+.ad-in { width: min(260px, 80%); min-height: 56px; font: 800 28px/1.2 var(--font-num); text-align: center; border: 3px solid var(--ocean-deep); border-radius: 14px; padding: 4px 10px; background: #fff; color: var(--ink); }
+.ad-hint { min-height: 28px; margin: 6px 0; padding: 0 6px; font: 700 17px/1.6 var(--font-sans); text-align: center; }
+.ad-entry { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: center; padding: 8px; border-radius: 14px; background: #fff3d6; margin: 6px 0; } .ad-entry p { margin: 0; font: 700 16px/1.5 var(--font-sans); }
+.ad-good { margin: 8px 0; padding: 10px 14px; border-radius: 14px; background: #e3f7ec; font: 800 18px/1.5 var(--font-sans); }
+.ad-leave { margin-top: 12px; padding: 12px; border-radius: 14px; background: #fff; border: 3px solid var(--coral); }
+.ad-list { margin: 6px 0; padding-left: 20px; font: 700 16px/1.7 var(--font-sans); }
+/* 能力航海圖 */
+.ad-chartwrap { display: flex; justify-content: center; margin: 4px 0 8px; }
+.ad-radar { width: min(380px, 92vw); height: auto; }
+.ad-grid { fill: none; stroke: var(--line-soft); stroke-width: 1.5; } .ad-axis { stroke: var(--line-soft); stroke-width: 1.5; }
+.ad-area { fill: rgba(32, 197, 216, .28); stroke: var(--ocean-deep); stroke-width: 3; stroke-linejoin: round; }
+.ad-dot { stroke: #fff; stroke-width: 3; } .ad-dot--empty { fill: #fff; stroke: var(--line); stroke-width: 3; stroke-dasharray: 3 3; }
+.ad-lab { font: 800 15px var(--font-sans); fill: var(--ink); paint-order: stroke; stroke: #fffaf0; stroke-width: 4px; }
+.ad-islist { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 10px; }
+.ad-isitem { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 12px; background: #fff; border: 2px solid var(--line-soft); }
+.ad-st { display: inline-block; padding: 1px 10px; border-radius: var(--radius-pill); font: 800 14px/1.6 var(--font-sans); background: #eef2f5; color: var(--ink-soft); }
+.ad-st--learning { background: var(--state-warn-bg); color: var(--gold-strong); } .ad-st--familiar { background: var(--ocean-pale); color: var(--ocean-deep); } .ad-st--independent { background: #e3f7ec; color: var(--mint-strong); } .ad-st--stable { background: var(--mint); color: #08361f; } .ad-st--review { background: #ffe9e1; color: #a73c1c; } .ad-st--explore { background: #eef2f5; color: var(--ink-soft); }
+.ad-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.ad-card { margin: 0 0 10px; padding: 10px 14px; border-radius: 16px; background: #fff; border: 2px solid var(--line-soft); } .ad-card h3 { margin: 0 0 4px; font: 800 18px/1.4 var(--font-sans); } .ad-card p { margin: 0; font: 700 16px/1.6 var(--font-sans); }
+.ad-card--next { background: linear-gradient(135deg, #fff3d6, #fff); border-color: var(--sun-gold); }
+.ad-detail { margin-top: 6px; } .ad-detail summary { cursor: pointer; font: 800 16px/1.8 var(--font-sans); min-height: 44px; } .ad-detail h4 { margin: 10px 0 2px; font: 800 16px/1.4 var(--font-sans); }
+.ad-skills { list-style: none; margin: 0; padding: 0; } .ad-skbtn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px; border: 0; border-bottom: 1px solid var(--line-soft); background: transparent; color: var(--ink); font: 700 16px/1.5 var(--font-sans); text-align: left; cursor: pointer; }
+.ad-skmore { padding: 4px 10px 8px; font: 600 15px/1.6 var(--font-sans); color: var(--ink-soft); }
+.ad-btn { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .ad-bar2 i { transition: none; } }
+
+/* 階段 13：頂部的「航線」「能力」兩顆按鈕放在姓名／星星那一排；較窄的畫面只留圖示（名稱仍由 aria-label／title 提供），這樣頂部列的列數與海圖高度和階段 12.3 完全相同 */
+@media (max-width: 899px) {
+  #btn-route > span:last-child, #btn-ability > span:last-child { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #btn-route, #btn-ability { min-width: 48px; padding-inline: .6em; }
+}
+/* 矮手機的精簡版面：兩顆按鈕改由「更多」選單開啟（原有五顆按鈕也是這樣收進去的） */
+#screen-map.is-compact #btn-route, #screen-map.is-compact #btn-ability { display: none; }
